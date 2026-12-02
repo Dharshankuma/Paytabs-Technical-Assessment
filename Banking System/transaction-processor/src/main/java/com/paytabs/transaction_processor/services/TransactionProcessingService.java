@@ -55,7 +55,7 @@ public class TransactionProcessingService {
             );
         }
 
-        // 2. Check whether the card is active
+        // checking card is active or not 
         if (!card.isActive()) {
             return saveDeclinedTransaction(
                     card.getCustomerId(),
@@ -64,7 +64,7 @@ public class TransactionProcessingService {
             );
         }
 
-        // 3. Verify PIN
+        // pin verification using sha-256 
         if (!pinHashService.verifyPin(
                 request.pin(),
                 card.getPinHash())) {
@@ -79,7 +79,7 @@ public class TransactionProcessingService {
         BigDecimal amount = request.amount();
         String type = request.type().toLowerCase();
 
-        // 4. Process withdrawal
+        // withdrawl concept
         if (type.equals("withdraw")) {
 
             if (card.getBalance().compareTo(amount) < 0) {
@@ -93,7 +93,7 @@ public class TransactionProcessingService {
             card.setBalance(card.getBalance().subtract(amount));
         }
 
-        // 5. Process top-up
+        // top up concept 
         else if (type.equals("topup")) {
 
             card.setBalance(card.getBalance().add(amount));
@@ -120,7 +120,7 @@ public class TransactionProcessingService {
 
         transactionRepository.save(transaction);
 
-        // 8. Return response
+        
         return new ProcessTransactionResponse(
                 "SUCCESS",
                 "Transaction completed successfully",
