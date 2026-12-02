@@ -185,24 +185,6 @@ app.crypto.card-encryption-key=${CARD_ENCRYPTION_KEY}
 
 ## 7. Getting Started
 
-### Prerequisites
-
-- Java JDK 21
-- Git
-- Maven Wrapper (included in the project)
-
-### Clone the repository
-
-```bash
-git clone YOUR_REPOSITORY_URL
-```
-
-Navigate to the transaction processor directory:
-
-```bash
-cd transaction-processor
-```
-
 ### Configure the encryption key
 
 Set the `CARD_ENCRYPTION_KEY` environment variable as explained in Section 6.
@@ -229,7 +211,7 @@ http://localhost:8802
 
 On startup, the application initializes a demo card in the H2 database.
 
-## 8. API Documentation
+## 7. API Documentation
 
 ### Process Transaction
 
